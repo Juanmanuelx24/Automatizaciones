@@ -1,0 +1,48 @@
+# Ignorar entorno virtual
+venv/
+
+#Ignorar facturas y certificados
+facturas/
+certificates/
+
+# Ignorar archivos de entorno
+.env
+
+# Ignorar archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignorar archivos de logs
+*.log
+
+# Ignorar configuraciones de VSCode
+.vscode/
+
+# Ignorar archivos de Excel temporales
+*.xlsx
+*.xls
+~$*
+# Ignorar entorno virtual
+venv/
+
+# Ignorar archivos de entorno
+.env
+
+# Ignorar archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignorar archivos de logs
+*.log
+
+# Ignorar configuraciones de VSCode
+.vscode/
+
+# Ignorar archivos de Excel temporales
+*.xlsx
+*.xls
+~$*

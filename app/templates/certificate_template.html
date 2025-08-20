@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificado Laboral</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            max-width: 800px;
+            margin: auto;
+            background: #f8f9fa;
+            border: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 130px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #000000;
+            margin-bottom: 40px;
+        }
+        .content {
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .highlight {
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            font-style: italic;
+            color: #000000;
+        }
+        .signature {
+            margin-top: 80px;
+            text-align: left;
+        }
+        .signature-line {
+            margin-top: 60px;
+            border-top: 1px solid #000;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="{{ logo_path }}" alt="Logo de la empresa" class="logo">
+
+    <div class="title">Certificado Laboral</div>
+    <div class="subtitle">Tecnology Company</div>
+
+    <div class="content">
+        A quien corresponda:
+        <br><br>
+        El presente certifica que <span class="highlight">{{ employee_name }}</span>, identificado con el número de documento <span class="highlight">{{ document }}</span>,
+        trabajó en nuestra empresa desempeñando el cargo de <span class="highlight">{{ position }}</span>, desde <span class="highlight">{{ start_date }}</span>
+        {% if end_date %} hasta <span class="highlight">{{ end_date }}</span>{% else %} hasta la fecha actual{% endif %}.
+        <br><br>
+        {{ reason }}
+    </div>
+
+    <div class="signature">
+        <div class="signature-line"></div>
+        <div>Firma Autorizada</div>
+    </div>
+
+    <div class="footer">
+        Este documento se expide a solicitud del interesado.
+    </div>
+
+</body>
+</html>

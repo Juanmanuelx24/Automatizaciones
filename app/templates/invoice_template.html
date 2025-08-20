@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura</title>
+    <style>
+        body {
+            font-family:Arial, Helvetica, sans-serif;
+            padding: 40px;
+            background: #f4f4f4;
+            color: #000000;
+        }
+
+        .invoice-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 130px;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .invoice-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #000000;
+            text-align: center;
+        }
+
+        .info {
+            margin: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info div {
+            margin: 5px 0;
+            width: 48%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #2c3e50;
+            color: #fff;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .totals {
+            margin-top: 30px;
+            float: right;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .totals div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .notes {
+            margin-top: 50px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <img src="{{ logo_path }}" alt="Logo de la empresa" class="logo">
+            <div class="invoice-title">Factura</div>
+        </div>
+
+        <div class="info">
+            <div><strong>Cliente:</strong> {{ client_name }}</div>
+            <div><strong>Documento:</strong> {{ client_document }}</div>
+            <div><strong>Fecha de Emisión:</strong> {{ issue_date }}</div>
+            <div><strong>Fecha de Vencimiento:</strong> {{ due_date }}</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ "{:,.0f}".format(item.unit_price).replace(",", ".") }}</td>
+                    <td>${{ "{:,.0f}".format(item.quantity * item.unit_price).replace(",", ".") }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="totals">
+            <div><strong>Subtotal:</strong> <span>${{ "{:,.0f}".format(subtotal).replace(",", ".") }}</span></div>
+            <div><strong>IVA:</strong> <span>${{ "{:,.0f}".format(tax).replace(",", ".") }}</span></div>
+            <div><strong>Total:</strong> <span><strong>${{ "{:,.0f}".format(total).replace(",", ".") }}</strong></span></div>
+        </div>
+
+        {% if notes %}
+        <div class="notes">
+            <strong>Notas:</strong>
+            <p>{{ notes }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
